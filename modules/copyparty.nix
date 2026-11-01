@@ -1,5 +1,5 @@
 # /etc/nixos/modules/copyparty.nix
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
   services.copyparty = {
     enable = true;
     user = "copyparty";
@@ -10,12 +10,8 @@
       i = "127.0.0.1";
       p = [ 3210 3211 ];
 
-      ah-alg = "argon2";
-      ah-salt = "testsalt";
-
       e2dsa = true;
       e2ts = true;
-
       ui-filesz = 4;
 
       readmes = [
@@ -29,12 +25,11 @@
       rproxy = 1;
       xff-src = "lan";
       xff-hdr = "x-forwarded-for";
-
     };
 
     accounts = {
-      autumni.passwordFile = "/etc/nixos/secrets/autumnspass";
-      sams.passwordFile = "/etc/nixos/secrets/samspass";
+      autumni.passwordFile = config.age.secrets.autumnspass.path;
+      # sams.passwordFile = config.age.secrets.samspass.path;
     };
 
     volumes = {
@@ -43,7 +38,7 @@
 
         access = {
           r = "*";
-          rwdma = [ "autumni" "sams" ];
+          rwdma = [ "autumni" /* "sams" */ ];
         };
 
         flags = {

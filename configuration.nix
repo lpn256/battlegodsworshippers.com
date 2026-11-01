@@ -79,8 +79,6 @@
         isNormalUser = true;
         linger = true;
         extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-
-        # Good Luck!
         hashedPassword = "$6$lX0wQc8O6kpC3xpF$6jY37M2aYk7sr.PpDKD67DKBWhh9fGwYodmXPJysGKLVbPgDtRkVHCEGiE/QTit9OXs7dgWznZ16C6.ylZz2W1";
         openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHjWQIucMPzV59KLG/xflXqnwBOS5tlFsO+StQnS8NbI magdalenasolismusic@tutamail.com" ];
         packages = with pkgs; [
