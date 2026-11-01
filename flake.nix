@@ -1,0 +1,16 @@
+{
+  inputs = {
+    agenix.url = "github:ryantm/agenix";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    copyparty.url = "github:9001/copyparty";
+  };
+  outputs = inputs@{ self, nixpkgs, agenix, copyparty, ... }: {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      modules = [
+        ./configuration.nix
+        copyparty.nixosModules.default { nixpkgs.overlays = [ copyparty.overlays.default ]; }
+        agenix.nixosModules.default
+      ];
+    };
+  };
+}
