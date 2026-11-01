@@ -5,7 +5,7 @@
     copyparty.url = "github:9001/copyparty";
   };
   outputs = inputs@{ self, nixpkgs, agenix, copyparty, ... }: {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.battlegodsworshippers = nixpkgs.lib.nixosSystem {
       modules = [
         ./configuration.nix
         copyparty.nixosModules.default { nixpkgs.overlays = [ copyparty.overlays.default ]; }
