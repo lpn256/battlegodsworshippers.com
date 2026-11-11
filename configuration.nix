@@ -1,12 +1,4 @@
 { config, lib, pkgs, ... }: {
-  imports = [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./modules/acme.nix
-      ./modules/agenix.nix
-      ./modules/copyparty.nix
-      ./modules/nginx.nix
-  ];
-
   boot.loader = {
     grub.enable = false;
     generic-extlinux-compatible.enable = true;

@@ -8,6 +8,12 @@
       nixosConfigurations.battlegodsworshippers = nixpkgs.lib.nixosSystem {
       modules = [
         ./configuration.nix
+        ./hardware-configuration.nix
+        ./modules/acme.nix
+        ./modules/agenix.nix
+        ./modules/copyparty.nix
+        ./modules/nginx.nix
+
         copyparty.nixosModules.default { nixpkgs.overlays = [ copyparty.overlays.default ]; }
         agenix.nixosModules.default
       ];
