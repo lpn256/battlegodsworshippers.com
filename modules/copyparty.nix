@@ -9,7 +9,6 @@
     settings = {
       i = "127.0.0.1";
       p = [ 3210 3211 ];
-
       e2dsa = true;
       e2ts = true;
       ui-filesz = 4;
@@ -29,18 +28,40 @@
 
     accounts = {
       autumni.passwordFile = config.age.secrets.autumnspass.path;
-      # sams.passwordFile = config.age.secrets.samspass.path;
     };
 
     volumes = {
-      "/" = {
-        path = "/home/mothmachine/server/copyparty";
-
+      "/nsb" = {
+        path = "/home/mothmachine/server/copyparty/nsb";
         access = {
           r = "*";
-          rwdma = [ "autumni" /* "sams" */ ];
+          rwdma = [ "autumni" ];
         };
+        flags = {
+          fk = 4;
+          scan = 60;
+          e2d = true;
+        };
+      };
 
+      "/burke" = {
+        path = "/home/mothmachine/server/copyparty/burke";
+        access = {
+          r = "*";
+          rwdma = [ "autumni" ];
+        };
+        flags = {
+          fk = 4;
+          scan = 60;
+          e2d = true;
+        };
+      };
+
+      "/skaters" = {
+        path = "/home/mothmachine/server/copyparty/skaters";
+        access = {
+          rwdma = [ "autumni" ];
+        };
         flags = {
           fk = 4;
           scan = 60;
