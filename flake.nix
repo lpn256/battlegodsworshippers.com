@@ -1,7 +1,7 @@
 {
   inputs = {
     agenix.url = "github:ryantm/agenix";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     copyparty.url = "github:9001/copyparty";
   };
   outputs = inputs@{ self, nixpkgs, agenix, copyparty, ... }: {
