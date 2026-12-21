@@ -31,19 +31,6 @@
     };
 
     volumes = {
-      "/nsb" = {
-        path = "/home/mothmachine/server/copyparty/nsb";
-        access = {
-          r = "*";
-          rwdma = [ "autumni" ];
-        };
-        flags = {
-          fk = 4;
-          scan = 60;
-          e2d = true;
-        };
-      };
-
       "/burke" = {
         path = "/home/mothmachine/server/copyparty/burke";
         access = {
@@ -57,11 +44,34 @@
         };
       };
 
-      "/skaters" = {
-        path = "/home/mothmachine/server/copyparty/skaters";
+      "/nsb" = {
+        path = "/home/mothmachine/server/copyparty/nsb";
         access = {
+          r = "*";
           rwdma = [ "autumni" ];
         };
+        flags = {
+          fk = 4;
+          scan = 60;
+          e2d = true;
+        };
+      };
+
+      "/skaters" = {
+        path = "/home/mothmachine/server/copyparty/skaters";
+        access.rwdma = [ "autumni" ];
+
+        flags = {
+          fk = 4;
+          scan = 60;
+          e2d = true;
+        };
+      };
+
+      "/upload" = {
+        path = "/home/mothmachine/server/copyparty/upload";
+        access.rwdma = [ "autumni" ];
+
         flags = {
           fk = 4;
           scan = 60;
