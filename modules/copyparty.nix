@@ -11,6 +11,8 @@
       p = [ 3210 3211 ];
       e2dsa = true;
       e2ts = true;
+      shr = "/share";
+      shr-who = "a";
       ui-filesz = 4;
 
       readmes = [
@@ -32,7 +34,7 @@
 
     volumes = {
       "/burke" = {
-        path = "/home/mothmachine/server/copyparty/burke";
+        path = "/srv/copyparty/burke";
         access = {
           r = "*";
           rwdma = [ "autumni" ];
@@ -45,7 +47,7 @@
       };
 
       "/nsb" = {
-        path = "/home/mothmachine/server/copyparty/nsb";
+        path = "/srv/copyparty/nsb";
         access = {
           r = "*";
           rwdma = [ "autumni" ];
@@ -58,9 +60,8 @@
       };
 
       "/skaters" = {
-        path = "/home/mothmachine/server/copyparty/skaters";
+        path = "/srv/copyparty/skaters";
         access.rwdma = [ "autumni" ];
-
         flags = {
           fk = 4;
           scan = 60;
@@ -69,9 +70,8 @@
       };
 
       "/upload" = {
-        path = "/home/mothmachine/server/copyparty/upload";
+        path = "/srv/copyparty/upload";
         access.rwdma = [ "autumni" ];
-
         flags = {
           fk = 4;
           scan = 60;
