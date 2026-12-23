@@ -71,7 +71,10 @@
 
       "/upload" = {
         path = "/srv/copyparty/upload";
-        access.rwdma = [ "autumni" ];
+        access = {
+          wG = "*";
+          rwdma = [ "autumni" ];
+        };
         flags = {
           fk = 4;
           scan = 60;
